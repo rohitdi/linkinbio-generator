@@ -17,6 +17,20 @@ describe("linkinbio-generator", () => {
     expect(jsonCfg.theme).toBe("midnight");
   });
 
+  it("renders escaped Open Graph metadata from the profile", () => {
+    const base = loadConfig(resolve(process.cwd(), "examples/profile.yaml"));
+    const html = renderHtml({
+      ...base, name: 'A & B', bio: 'Say "hello"', avatar: "https://example.org/avatar.png?a=1&b=2",
+    });
+    expect(html).toContain('<meta property="og:title" content="A &amp; B">');
+    expect(html).toContain('<meta property="og:description" content="Say &quot;hello&quot;">');
+    expect(html).toContain('<meta property="og:image" content="https://example.org/avatar.png?a=1&amp;b=2">');
+
+    const minimal = renderHtml({ ...base, bio: "", avatar: undefined });
+    expect(minimal).not.toContain('property="og:description"');
+    expect(minimal).not.toContain('property="og:image"');
+  });
+
   it("renders all supported themes", () => {
     const base = loadConfig(resolve(process.cwd(), "examples/profile.yaml"));
     for (const theme of THEMES) {

@@ -52,6 +52,9 @@ export function renderHtml(config: BioConfig): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta property="og:title" content="${escapeHtml(config.name)}">
+  ${config.bio ? `<meta property="og:description" content="${escapeHtml(config.bio)}">` : ""}
+  ${config.avatar ? `<meta property="og:image" content="${escapeHtml(config.avatar)}">` : ""}
   <title>${escapeHtml(config.name)} — Links</title>
   <style>
     * { box-sizing: border-box; }
