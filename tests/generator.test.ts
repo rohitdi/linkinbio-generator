@@ -40,6 +40,37 @@ describe("linkinbio-generator", () => {
     }
   });
 
+  it("applies accentColor and fontFamily overrides as CSS variables", () => {
+    const cfg = validateConfig({
+      name: "Custom",
+      links: [],
+      accentColor: "#ff6600",
+      fontFamily: '"Inter", system-ui, sans-serif',
+    });
+    const html = renderHtml(cfg);
+    expect(html).toContain("--accent: #ff6600;");
+    expect(html).toContain('--font-family: "Inter", system-ui, sans-serif;');
+    expect(html).toContain("font-family: var(--font-family);");
+    expect(html).toContain("border: 2px solid var(--accent);");
+
+    const defaults = renderHtml(validateConfig({ name: "Default", links: [] }));
+    expect(defaults).toContain("--accent: #0f172a;");
+    expect(defaults).toContain("--font-family: system-ui, -apple-system, sans-serif;");
+  });
+
+  it("rejects unsafe or malformed CSS override values", () => {
+    expect(() =>
+      validateConfig({
+        name: "Bad",
+        links: [],
+        accentColor: "red; background: url(https://example.com/pixel)",
+      }),
+    ).toThrow("accentColor");
+    expect(() =>
+      validateConfig({ name: "Bad", links: [], fontFamily: "Inter; color: red" }),
+    ).toThrow("fontFamily");
+  });
+
   it("escapes HTML in user text and blocks unsafe URL schemes", () => {
     const cfg = validateConfig({
       name: "<script>alert(1)</script>",

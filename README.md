@@ -6,6 +6,7 @@ Generate a fast, static, responsive link-in-bio webpage from a simple YAML or JS
 
 - Reads YAML (`.yaml`/`.yml`) or JSON (`.json`) profiles.
 - Four built-in themes: `minimal`, `midnight`, `sunset`, and `forest`.
+- Optional `accentColor` and `fontFamily` profile overrides for the theme accent and page typography.
 - Self-contained single `index.html` output (zero external fonts, scripts, or tracking).
 - Safe-by-default: escapes HTML and blocks unsafe URL schemes (`javascript:`, `data:`).
 - Includes `.nojekyll` for instant GitHub Pages deployment.
@@ -33,6 +34,17 @@ Override the theme on the fly:
 ```bash
 npm start -- build examples/profile.json --out dist-site --theme sunset
 ```
+
+### Custom accent and font
+
+Override the theme accent and page typography from the profile:
+
+```yaml
+accentColor: "#ff6600"
+fontFamily: '"Inter", system-ui, sans-serif'
+```
+
+`accentColor` accepts hex, named, and `rgb()`/`rgba()`/`hsl()`/`hsla()` CSS colors. `fontFamily` accepts a CSS font-family list.
 
 ### One-command GitHub Pages deploy
 
