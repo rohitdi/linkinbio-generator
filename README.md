@@ -42,6 +42,14 @@ npx gh-pages -d dist-site
 
 Or deploy automatically with GitHub Actions by uploading `dist-site` via `actions/upload-pages-artifact` + `actions/deploy-pages`.
 
+Rebuild on each save with `--watch`:
+
+```bash
+npm start -- build examples/profile.yaml --watch --theme sunset
+```
+
+The first build runs immediately. If an edit makes the profile invalid, the last good page stays in place and the next save retries the build. Press Ctrl+C to stop.
+
 ## Running tests
 
 ```bash
@@ -54,9 +62,8 @@ Contributions are welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup and 
 
 ### Good first issues
 
-1. Add a `--watch` flag that rebuilds `index.html` whenever `profile.yaml` changes.
-2. Add custom CSS variable overrides (`accentColor`, `fontFamily`) in the YAML schema.
-3. Generate an OpenGraph meta block (`og:title`, `og:description`, `og:image`) in `renderHtml`.
+1. Add custom CSS variable overrides (`accentColor`, `fontFamily`) in the YAML schema.
+2. Generate an OpenGraph meta block (`og:title`, `og:description`, `og:image`) in `renderHtml`.
 
 ## Roadmap
 
