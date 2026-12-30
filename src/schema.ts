@@ -12,9 +12,31 @@ export interface BioConfig {
   bio: string;
   avatar?: string;
   theme: ThemeName;
+  accentColor?: string;
+  fontFamily?: string;
   links: BioLink[];
   socials: { label: string; url: string }[];
   footer: string;
+}
+
+const CSS_COLOR =
+  /^(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})|[a-zA-Z]+|(?:rgb|rgba|hsl|hsla)\([0-9a-zA-Z.,%\s/+-]+\))$/;
+const FONT_FAMILY = /^[A-Za-z0-9\s,"'\._-]+$/;
+
+export function assertCssColor(raw: string, fieldName: string): string {
+  const trimmed = raw.trim();
+  if (!CSS_COLOR.test(trimmed)) {
+    throw new Error(`Invalid CSS color for ${fieldName}: '${raw}'`);
+  }
+  return trimmed;
+}
+
+export function assertFontFamily(raw: string, fieldName: string): string {
+  const trimmed = raw.trim();
+  if (!FONT_FAMILY.test(trimmed)) {
+    throw new Error(`Invalid font family for ${fieldName}: '${raw}'`);
+  }
+  return trimmed;
 }
 
 export function assertSafeUrl(raw: string, fieldName: string): string {
@@ -51,6 +73,15 @@ export function validateConfig(raw: unknown, themeOverride?: string): BioConfig 
       ? assertSafeUrl(obj.avatar, "avatar")
       : undefined;
 
+  const accentColor =
+    typeof obj.accentColor === "string" && obj.accentColor.trim()
+      ? assertCssColor(obj.accentColor, "accentColor")
+      : undefined;
+  const fontFamily =
+    typeof obj.fontFamily === "string" && obj.fontFamily.trim()
+      ? assertFontFamily(obj.fontFamily, "fontFamily")
+      : undefined;
+
   if (!Array.isArray(obj.links)) {
     throw new Error("Config field 'links' must be an array.");
   }
@@ -81,6 +112,8 @@ export function validateConfig(raw: unknown, themeOverride?: string): BioConfig 
     bio: typeof obj.bio === "string" ? obj.bio.trim() : "",
     avatar,
     theme: themeCandidate as ThemeName,
+    accentColor,
+    fontFamily,
     links,
     socials,
     footer: typeof obj.footer === "string" ? obj.footer.trim() : "",

@@ -28,6 +28,8 @@ export function loadConfig(filePath: string, themeOverride?: string): BioConfig 
 
 export function renderHtml(config: BioConfig): string {
   const palette = THEME_PALETTES[config.theme];
+  const accentColor = config.accentColor ?? palette.accent;
+  const fontFamily = config.fontFamily ?? "system-ui, -apple-system, sans-serif";
   const initial = escapeHtml(config.name.slice(0, 1).toUpperCase());
   const avatarHtml = config.avatar
     ? `<img class="avatar" src="${escapeHtml(config.avatar)}" alt="${escapeHtml(config.name)}">`
@@ -57,11 +59,15 @@ export function renderHtml(config: BioConfig): string {
   ${config.avatar ? `<meta property="og:image" content="${escapeHtml(config.avatar)}">` : ""}
   <title>${escapeHtml(config.name)} — Links</title>
   <style>
+    :root {
+      --accent: ${accentColor};
+      --font-family: ${fontFamily};
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: var(--font-family);
       background: ${palette.bg};
       color: ${palette.text};
       display: flex;
@@ -72,7 +78,7 @@ export function renderHtml(config: BioConfig): string {
     .avatar {
       width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
       margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center;
-      background: ${palette.accent}; color: ${palette.btnText}; font-size: 2rem; font-weight: 700;
+      background: var(--accent); color: ${palette.btnText}; font-size: 2rem; font-weight: 700;
     }
     h1 { margin: 0 0 0.4rem; font-size: 1.5rem; }
     .bio { margin: 0 0 1.5rem; color: ${palette.muted}; line-height: 1.5; }
@@ -81,12 +87,12 @@ export function renderHtml(config: BioConfig): string {
       display: flex; align-items: center; justify-content: center; gap: 0.5rem;
       padding: 0.95rem 1.2rem; border-radius: 12px; text-decoration: none;
       background: ${palette.card}; color: ${palette.text}; font-weight: 600;
-      border: 2px solid ${palette.accent}; transition: transform 0.12s ease;
+      border: 2px solid var(--accent); transition: transform 0.12s ease;
     }
     .link-btn:hover { transform: translateY(-2px); }
     .badge {
       font-size: 0.72rem; padding: 0.15rem 0.5rem; border-radius: 999px;
-      background: ${palette.accent}; color: ${palette.btnText};
+      background: var(--accent); color: ${palette.btnText};
     }
     .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
     .social-link { color: ${palette.muted}; text-decoration: none; font-size: 0.9rem; font-weight: 600; }
